@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1118"><title>Mini Vault · Fresh Prototype</title>
+
+
+
+
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-required">
+<section id="authShell" aria-live="polite"></section>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-icon">🔒</span><span>Mini Vault</span><button class="close" type="button" id="closeMenu" aria-label="Close menu">×</button></div>
+  <div class="search" style="padding:0 8px 10px;max-width:none"><span>⌕</span><input id="drawerSearch" type="search" placeholder="Search everything…" aria-label="Search everything"></div>
+  <div class="nav-label">Sections</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="overview"><span class="ico">⌂</span> Overview</button>
+    <button data-page="static"><span class="ico">▣</span> Static items</button>
+    <button data-page="dynamic"><span class="ico">◷</span> Time-limited items</button>
+    <button data-page="logs"><span class="ico">☷</span> Access history</button>
+  </nav>
+  <div class="nav-label">Shortcuts</div>
+  <nav class="nav"><button id="drawerAdd"><span class="ico">＋</span> Add new item</button><button id="drawerExport"><span class="ico">⇩</span> Export backup</button><button id="drawerImport"><span class="ico">⇧</span> Import backup</button><button id="securityBtn"><span class="ico">◇</span> Security settings</button><button id="drawerLogout"><span class="ico">⇥</span> Log out</button></nav>
+  <div class="side-bottom"><span class="avatar" style="display:inline-grid;vertical-align:middle;margin-right:7px">A</span><strong class="drawer-user">Arjun</strong><br><span class="drawer-email">arjun@example.com</span></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button class="button ghost menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="top-brand"><span class="brand-icon">🔒</span><span>Mini Vault<small>SECRETS MANAGEMENT SERVICE</small></span></div>
+    <div class="search top-search" id="searchBox" role="search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="globalSearch" type="text" role="searchbox" placeholder="Search your vault" aria-label="Search saved items" autocomplete="off"><button class="search-clear hidden" id="searchClear" type="button" aria-label="Clear search" title="Clear search">×</button><button class="search-submit" id="searchSubmit" type="button" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><div class="search-preview" id="searchPreview" role="listbox" aria-label="Matching vault items"></div></div>
+    <div class="top-actions"><button class="button ghost theme-toggle" id="dashboardTheme" aria-label="Toggle light and dark mode" title="Toggle theme">☾</button><span class="secure-tag">● Demo vault</span>
+      <button class="button primary" id="quickAdd" aria-label="Add item" title="Add an item">＋ Add item</button>
+      <div class="account-wrap"><button class="account-btn" id="accountBtn"><span class="avatar">A</span><span class="account-name">Arjun</span><span>⌄</span></button>
+        <div class="account-menu" id="accountMenu"><div class="account-card"><span class="avatar">A</span><span><strong class="menu-user">Arjun</strong><small class="menu-email">arjun@example.com</small></span></div><button id="profileBtn">♙ &nbsp; Account details</button><button id="accountExport">⇩ &nbsp; Export vault (JSON)</button><button id="accountImport">⇧ &nbsp; Import vault (JSON)</button><button id="logoutBtn" style="color:var(--red);border-top:1px solid var(--line);margin-top:6px">⇥ &nbsp; Log out</button></div>
+      </div>
+      <input id="accountFileImport" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <div class="content" id="view"></div>
+</main>
+</div>
+<div class="overlay" id="modalOverlay"><section class="dialog" id="dialog" role="dialog" aria-modal="true"></section></div>
+<div class="toast-area" id="toasts" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
